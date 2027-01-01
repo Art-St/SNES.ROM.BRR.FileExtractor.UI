@@ -10,7 +10,7 @@ namespace SNES.ROM.BRR.FileExtractor.UI.ViewModels;
 
 public class FileBrowserViewModel : INotifyPropertyChanged
 {
-    private string _fileName = FileBrowser.Default;
+    private string _fileSelection = FileBrowser.Default;
     private string? _filePath;
     private RomFileInfo? _selectedRom;
 
@@ -24,12 +24,12 @@ public class FileBrowserViewModel : INotifyPropertyChanged
         }
     }
     
-    public string FileName
+    public string FileSelection
     {
-        get => _fileName;
+        get => _fileSelection;
         private set
         {
-            _fileName = value;
+            _fileSelection = value;
             OnPropertyChanged();
         }
     }
@@ -53,9 +53,9 @@ public class FileBrowserViewModel : INotifyPropertyChanged
                 AllowMultiple = false,
                 FileTypeFilter =
                 [
-                    new FilePickerFileType(FileBrowser.FileType)
+                    new FilePickerFileType(FileBrowser.Smc)
                     {
-                        Patterns = [FileBrowser.Extensions.Sfc, FileBrowser.Extensions.Smc]
+                        Patterns = [FileBrowser.Extensions.SfcWildcard, FileBrowser.Extensions.SmcWildcard]
                     }
                 ]
             });
@@ -68,14 +68,14 @@ public class FileBrowserViewModel : INotifyPropertyChanged
 
         if (!RomValidator.IsValid(filePath))
         {
-            FileName = FileBrowser.InvalidRom;
+            FileSelection = FileBrowser.InvalidRom;
             FilePath = null;
             SelectedRom = null;
             return;
         }
 
         SelectedRom = new RomFileInfo(filePath);
-        FileName = SelectedRom.FileName;
+        FileSelection = FileBrowser.RomLoaded;
         FilePath = SelectedRom.FilePath;
     }
 

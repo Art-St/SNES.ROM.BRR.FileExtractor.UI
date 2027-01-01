@@ -2,6 +2,9 @@ using System;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia;
+using Avalonia.Controls.Shapes;
+using Avalonia.Media;
+using Avalonia.Rendering.Composition;
 using SNES.ROM.BRR.FileExtractor.UI.Models;
 using SNES.ROM.BRR.FileExtractor.UI.ViewModels;
 using static SNES.ROM.BRR.FileExtractor.UI.Models.UIConstants;
@@ -26,6 +29,14 @@ public class FileBrowserView : UserControl
     
     private void BuildLayout()
     {
+        var border = new Border
+        {
+            Background = new SolidColorBrush(Color.Parse(UserInterface.CustomColors.PrimarySurfaces)),
+            BorderBrush = new SolidColorBrush(Color.Parse(UserInterface.CustomColors.SecondaryAccent)),
+            BorderThickness =  new Thickness(1),
+            CornerRadius = new CornerRadius(12),
+        };
+        
         var panel = new StackPanel
         {
             Spacing = 12,
@@ -34,14 +45,15 @@ public class FileBrowserView : UserControl
 
         var title = new TextBlock
         {
-            Text = UIConstants.FileBrowser.Title,
-            FontSize = 18
+            Text = FileBrowser.Title,
+            FontSize = 18,
         };
 
         var openButton = new Button
         {
-            Content = UIConstants.FileBrowser.OpenButton,
-            HorizontalAlignment = HorizontalAlignment.Stretch
+            Content = FileBrowser.OpenButton,
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            Background = new SolidColorBrush(Colors.Purple),
         };
         
         openButton.Click += async (_, _) =>
@@ -58,13 +70,14 @@ public class FileBrowserView : UserControl
         var fileName = new TextBlock();
         fileName.Bind(
             TextBlock.TextProperty,
-            new Avalonia.Data.Binding(nameof(FileBrowserViewModel.FileName)));
-
+            new Avalonia.Data.Binding(nameof(FileBrowserViewModel.FileSelection)));
+        
         panel.Children.Add(title);
         panel.Children.Add(openButton);
         panel.Children.Add(fileName);
+        border.Child = panel;
 
-        Content = panel;
+        Content = border;
     }
     
     #endregion

@@ -5,6 +5,16 @@ public static class UIConstants
     public struct UserInterface
     {
         public const string Title = "SNES BRR File Extractor";
+
+        public struct CustomColors
+        {
+            public const string Base = "#121212";
+            public const string PrimarySurfaces = "#1E1E1E";
+            public const string SecondarySurfaces = "#2E2E2E";
+            public const string PrimaryAccent = "#8AB4F8";
+            public const string SecondaryAccent = "#BB86FC";
+            public const string Red = "#FF0000";
+        }
     }
 
     public struct FileBrowser
@@ -12,17 +22,46 @@ public static class UIConstants
         public const string Title = "ROM File";
         public const string Default = "No ROM selected";
         public const string FileSelect = "Select a SNES ROM";
-        public const string FileType = "SNES ROM";
+        public const string Smc = "Super Nintendo Entertainment System ROM";
+        public const string Sfc = "Super Famicom ROM";
         public const string OpenButton = "Open ROM";
         public const string InvalidRom = "Invalid ROM file";
+        public const string RomLoaded = "ROM loaded successfully!";
 
         public struct Extensions
         {
-            public const string Sfc = "*.sfc";
-            public const string Smc = "*.smc";
+            public const string SfcWildcard = "*.sfc";
+            public const string SmcWildcard = "*.smc";
             public const string SfcNoWildcard = ".sfc";
             public const string SmcNoWildcard = ".smc";
         }
+    }
+
+    public struct RomInformation
+    {
+        public const string GeneralInfo = "General ROM Information";
+        public const string SnesDetailedInfo = "Detailed Header Information";
+
+        public struct GeneralFields
+        {
+            public const string FileName = "File Name";
+            public const string FileSize = "File Size (Actual)";
+            public const string FileType = "File Type";
+            public const string Location = "Location";
+        }
+        public struct HeaderFields
+        {
+            public const string InternalTitle = "Internal Title";
+            public const string MappingMode = "Mapping Mode";
+            public const string CartridgeType = "Cartridge Type";
+            public const string RomSize = "ROM Size (Reported)";
+            public const string SramRize = "SRAM Size (Reported)";
+            public const string Region = $"Region";
+            public const string Version = $"Version";
+            public const string Checksum = $"Checksum";
+            public const string ChecksumComplement = $"Checksum Complement";
+        }
+
     }
 
     public struct RomHeader

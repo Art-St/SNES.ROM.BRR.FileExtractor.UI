@@ -1,3 +1,5 @@
+using System.ComponentModel;
+
 namespace SNES.ROM.BRR.FileExtractor.UI.Models;
 
 public class Enums
@@ -23,5 +25,11 @@ public class Enums
         Brazil = 16,
         Australia = 17,
         Other = 18
+    }
+
+    public enum RomType
+    {
+        [Description("Super Famicom ROM")]Sfc,
+        [Description("Super Nintendo Entertainment System ROM")]Smw
     }
 }

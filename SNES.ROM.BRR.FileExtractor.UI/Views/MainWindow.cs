@@ -27,7 +27,8 @@ public class MainWindow : Window
     {
         var root = new Grid
         {
-            RowDefinitions = RowDefinitions.Parse("Auto,*,Auto")
+            RowDefinitions = RowDefinitions.Parse("Auto,*,Auto"),
+            Background =  new SolidColorBrush(Color.Parse(UserInterface.CustomColors.Base))
         };
 
         var header = BuildHeader();
