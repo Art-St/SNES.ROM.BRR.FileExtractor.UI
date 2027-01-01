@@ -22,7 +22,7 @@ public class RomFileInfoView : UserControl
     private readonly TextBlock _checksum;
     private readonly TextBlock _checksumComplement;
     private readonly RomFileInfoViewModel _viewModel = new();
-    
+
     public RomFileInfoView()
     {
         _fileName = new TextBlock();
@@ -45,6 +45,10 @@ public class RomFileInfoView : UserControl
         Content = BuildLayout();
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
     }
+
+    public void DisplayRom(RomFileInfo rom) => _viewModel.LoadRom(rom);
+
+    #region Private Methods
 
     private StackPanel BuildLayout()
     {
@@ -84,11 +88,6 @@ public class RomFileInfoView : UserControl
         return panel;
     }
 
-    public void DisplayRom(RomFileInfo rom)
-    {
-        _viewModel.LoadRom(rom);
-    }
-
     private static string FormatFileSize(long bytes)
     {
         const double kb = 1024;
@@ -102,7 +101,7 @@ public class RomFileInfoView : UserControl
 
         return $"{bytes} bytes";
     }
-    
+
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         switch (e.PropertyName)
@@ -110,7 +109,7 @@ public class RomFileInfoView : UserControl
             case nameof(RomFileInfoViewModel.FileInfo):
                 if (_viewModel.FileInfo is not { } rom)
                     break;
-                
+
                 _fileName.Text = $"Filename: {rom.FileName}";
                 _fileExtension.Text = $"Extension: {rom.FileExtension}";
                 _fileSize.Text = $"File size: {FormatFileSize(rom.FileSizeBytes)}";
@@ -133,6 +132,7 @@ public class RomFileInfoView : UserControl
                     _checksumComplement.Text = string.Empty;
                     break;
                 }
+
                 _romTitle.Text = $"Title: {header.Title}";
                 _mappingMode.Text = $"Mapping: {header.MappingMode}";
                 _cartridgeType.Text = $"Cartridge type: {header.CartridgeType}";
@@ -145,4 +145,6 @@ public class RomFileInfoView : UserControl
                 break;
         }
     }
+
+    #endregion
 }

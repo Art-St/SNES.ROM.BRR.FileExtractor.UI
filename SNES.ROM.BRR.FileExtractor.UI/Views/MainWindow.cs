@@ -22,6 +22,7 @@ public class MainWindow : Window
     
     private readonly RomFileInfoView _romFileInfoView = new();
 
+    #region Private Methods
     private void BuildLayout()
     {
         var root = new Grid
@@ -94,8 +95,6 @@ public class MainWindow : Window
         };
     }
     
-    private void OnRomSelected(RomFileInfo rom)
-    {
-        _romFileInfoView.DisplayRom(rom);
-    }
+    private void OnRomSelected(RomFileInfo rom) => _romFileInfoView.DisplayRom(rom);
+    #endregion
 }
