@@ -8,7 +8,7 @@ public class RomHeaderInfo
     public string CartridgeType { get; set; } = string.Empty;
     public int RomSizeInKiloBytes { get; set; }
     public int SramSizeInKiloBytes { get; set; }
-    public Region Region { get; set; } = Region.Japan;
+    public Region Region { get; set; } = Region.Other;
     public int Version { get; set; }
     public ushort Checksum { get; set; }
     public ushort ChecksumComplement { get; set; }

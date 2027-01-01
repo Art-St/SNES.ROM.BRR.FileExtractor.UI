@@ -13,7 +13,7 @@ public static class RomValidator
 
         var fileInfo = new FileInfo(filePath);
 
-        if (fileInfo.Length == 0)
+        if (fileInfo.Length is 0)
             return false;
 
         var extension = fileInfo.Extension.ToLowerInvariant();
