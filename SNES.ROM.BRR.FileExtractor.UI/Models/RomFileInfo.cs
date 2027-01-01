@@ -6,7 +6,7 @@ public class RomFileInfo
 {
     public string FileName { get; }
     public string FilePath { get; }
-    public string FileExtension { get; }
+    public string FileType { get; }
     public long FileSizeBytes { get; }
 
     public RomFileInfo(string filePath)
@@ -15,7 +15,7 @@ public class RomFileInfo
 
         FileName = fileInfo.Name;
         FilePath = fileInfo.FullName;
-        FileExtension = fileInfo.Extension;
+        FileType = fileInfo.Extension is UIConstants.FileBrowser.Extensions.SmcNoWildcard ? UIConstants.FileBrowser.Smc : UIConstants.FileBrowser.Sfc;
         FileSizeBytes = fileInfo.Length;
     }
 }
