@@ -1,0 +1,40 @@
+```gitignore
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Aa]rtifacts/
+
+# .NET
+*.user
+*.suo
+*.cache
+*.pdb
+*.dll
+*.exe
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# Visual Studio
+.vs/
+*.userosscache
+*.sln.docstates
+
+# Avalonia
+AvaloniaResourceCache/
+
+# OS files
+.DS_Store
+Thumbs.db
+*~
+
+# Logs
+*.log
+
+# Environment / local configuration
+.env
+.env.*
+!.env.example
